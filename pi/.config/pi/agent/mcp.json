@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--isolated",
+        "--output-dir",
+        "~/.cache/playwright-mcp"
+      ],
+      "exposure": "deferred",
+      "toolExposure": {
+        "browser_run_code_unsafe": "hidden"
+      },
+      "description": "Drive a local browser with Playwright: open pages, click and type, read the accessibility snapshot, and take screenshots for UI checks."
+    }
+  }
+}
