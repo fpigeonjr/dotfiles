@@ -4,7 +4,47 @@
     "enabled": true
   },
   "models": {
-    "agents": {}
+    "agents": {},
+    "tasksThinking": {
+      "coding": "medium",
+      "review": "high",
+      "recon": "low",
+      "qa": "medium",
+      "architecture": "high",
+      "docs": "low"
+    },
+    "tasks": {
+      "coding": [
+        "github-copilot/claude-sonnet-5.5",
+        "github-copilot/gpt-6.1-terra",
+        "openai-codex/gpt-6.1-terra"
+      ],
+      "review": [
+        "github-copilot/gpt-6.2-sol",
+        "openai-codex/gpt-6.2-sol",
+        "github-copilot/gemini-4-carbon"
+      ],
+      "recon": [
+        "github-copilot/gemini-4-hydrogen",
+        "github-copilot/claude-haiku-5.5"
+      ],
+      "qa": [
+        "github-copilot/gpt-6.1-terra",
+        "github-copilot/claude-sonnet-5.5"
+      ],
+      "architecture": [
+        "github-copilot/claude-opus-5.5",
+        "github-copilot/gpt-6.2-sol"
+      ],
+      "docs": [
+        "github-copilot/claude-sonnet-5.5",
+        "github-copilot/gemini-4-neon"
+      ]
+    },
+    "tasksMeta": {
+      "generatedAt": "2026-12-07T03:50:23Z",
+      "method": "registry-only"
+    }
   },
   "persistent": {
     "maxAgents": 3
