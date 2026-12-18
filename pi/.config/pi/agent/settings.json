@@ -15,7 +15,7 @@
   "skills": [
     "~/Code/skills/skills"
   ],
-  "theme": "dark",
+  "theme": "system",
   "modelThinkingLevels": {
     "deepseek/deepseek-flash": "off",
     "deepseek/deepseek-v4-pro": "high"
