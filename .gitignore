@@ -31,6 +31,7 @@ session-*.md
 
 # pi coding agent runtime state — not dotfiles (covers all pi packages)
 pi*/.config/pi/agent/auth.json
+pi*/.config/pi/agent/crashes.json
 pi*/.config/pi/agent/trust.json
 pi*/.config/pi/agent/sessions/
 pi*/.config/pi/agent/git/
