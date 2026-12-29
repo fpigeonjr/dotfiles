@@ -7,9 +7,9 @@ The `model-tiers` extension is loaded. Use these commands to switch provider fam
 | command | instant | thinking | pro |
 |---|---|---|---|
 | `/a` *(disabled)* | claude-haiku-4-5 (Bedrock) | claude-sonnet-5 | claude-opus-5 |
-| `/c` | claude-haiku-5.5 (Copilot) | claude-sonnet-5.5 | claude-opus-5.5 |
+| `/c` | claude-haiku-5.5 (Copilot) | claude-sonnet-5.6 | claude-opus-5.5 |
 | `/co` | gpt-6-luna (Copilot) | gpt-6.1-terra | gpt-6.2-sol |
-| `/cg` | gemini-4-hydrogen/low (Copilot) | gemini-4-neon/medium | gemini-4-carbon/high |
+| `/cg` | gemini-helium/minimal (Copilot) | gemini-4-neon/medium | gemini-4-carbon/high |
 | `/g` *(disabled)* | gemini-3.8-flash/low (Gemini) | gemini-3.8-flash/medium | gemini-3.8-flash/high |
 | `/n` | nemotron-3.5-lightning (NIM) | nemotron-3.5-super-vl | nemotron-3-ultra |
 | `/o` | gpt-6-luna (Codex) | gpt-6.1-terra | gpt-6.2-sol |

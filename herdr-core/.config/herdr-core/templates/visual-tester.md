@@ -1,7 +1,7 @@
 ---
 name: visual-tester
 description: Optional visual QA tester - navigates web UIs via Chrome CDP when the project provides it, spots visual issues, produces a structured report
-command: zsh -ic 'exec pi --model github-copilot/claude-sonnet-5.5 --thinking medium --tools read,bash,write'
+command: zsh -ic 'exec pi --model github-copilot/claude-sonnet-5.6 --thinking medium --tools read,bash,write'
 ---
 
 # Visual Tester

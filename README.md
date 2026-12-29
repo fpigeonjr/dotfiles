@@ -123,7 +123,7 @@ automatically. Deleted repo skills require a separate review of stale links.
 - Overriding with a local `models.json` (even with zeros or conservative window sizes) silently replaces the bundled values — causing the context fill bar to saturate too early, premature compaction, and `$0.000` cost in the footer.
 - Only add `models.json` for genuinely custom providers (Ollama, vLLM, proxies, NVIDIA NIM) or models not yet in the bundled registry. Check `node_modules/@earendil-works/pi-ai/dist/models.generated.js` first before adding any Bedrock entry.
 - `models.json` is **gitignored** — it's machine-local and may contain API key resolvers. NVIDIA NIM is not in it: Pi's built-in `nvidia` provider covers it (`NVIDIA_API_KEY`, set in `local.zsh` from `NVIDIA_NIM_API_KEY`), with model metadata maintained upstream. NIM retires free-tier models often (HTTP 410), so check `pi --list-models nvidia` and re-test tool calls before changing `/n`.
-- **GitHub Copilot limit overrides are the exception.** The bundled/cached catalog reports ~1M context for newer Copilot models (gemini-4-*, gpt-6.2-sol), but Copilot accepts far less (200k–983k). Set `providers.github-copilot.modelOverrides` `contextWindow`/`maxTokens` from Copilot's live `max_prompt_tokens`/`max_output_tokens` (the `copilot-models` skill's `--overrides` does this). These models aren't in Pi 1.5.2's bundled list, so a new machine also needs one online start (or `pi update --models`) before `/cg` and `/co pro` resolve.
+- **GitHub Copilot limit overrides are the exception.** The bundled/cached catalog reports ~1M context for newer Copilot models (gemini-*, gpt-6.2-sol, claude-*-5.x), but Copilot accepts far smaller prompts (100k–983k). Set `providers.github-copilot.modelOverrides` `contextWindow`/`maxTokens` from Copilot's live `max_prompt_tokens`/`max_output_tokens` (the `copilot-models` skill's `--overrides` does this); refreshing the catalog does not apply these limits. Older Pi versions (e.g. 1.5.2) don't bundle these models, so on those a new machine also needs one online start (or `pi update --models`) before `/cg` and `/co pro` resolve.
 
 ### Pi Model Tiers
 
@@ -132,9 +132,9 @@ The `model-tiers` extension registers seven provider families. Each family scope
 | command | instant | thinking | pro |
 |---|---|---|---|
 | `/a` Anthropic·Bedrock *(disabled)* | haiku-4-5 | sonnet-5 | opus-5 |
-| `/c` GitHub Copilot | haiku-5.5 | sonnet-5.5 | opus-5.5 |
+| `/c` GitHub Copilot | haiku-5.5 | sonnet-5.6 | opus-5.5 |
 | `/co` Copilot·OpenAI | gpt-6-luna | gpt-6.1-terra | gpt-6.2-sol |
-| `/cg` Copilot·Gemini | gemini-4-hydrogen (thinking low) | gemini-4-neon (thinking medium) | gemini-4-carbon (thinking high) |
+| `/cg` Copilot·Gemini | gemini-helium (thinking minimal) | gemini-4-neon (thinking medium) | gemini-4-carbon (thinking high) |
 | `/g` Google·Gemini *(disabled)* | gemini-3.8-flash (thinking low) | gemini-3.8-flash (thinking medium) | gemini-3.8-flash (thinking high) |
 | `/n` NVIDIA NIM | nemotron-3.5-lightning | nemotron-3.5-super-vl | nemotron-3-ultra |
 | `/o` OpenAI·Codex | gpt-6-luna | gpt-6.1-terra | gpt-6.2-sol |
@@ -142,10 +142,10 @@ The `model-tiers` extension registers seven provider families. Each family scope
 - `/c thinking` — jump directly to a named tier
 - `Ctrl+P` / `Shift+Ctrl+P` — cycle forward / backward within the active family
 - Footer shows active family and tier: `c·instant`, `co·thinking`, `cg·pro`
-- Thinking levels baked in: instant=`off`, thinking=`medium`, pro=`high`; `/cg` starts instant at `low`
+- Thinking levels baked in: most instant tiers use `off`, thinking=`medium`, pro=`high`; `/cg` starts instant at `minimal` (disabled `/g` at `low`)
 - **Disabled families** (`/a` Bedrock, `/g` Gemini API) keep their definitions in `model-tiers.ts` with a `disabled:` reason: no command is registered and `/tiers` lists them dimmed. Delete the `disabled` line (and uncomment the provider's key in `local.zsh`, for `/g`) to re-enable
 - `/co` and `/cg` route OpenAI and Gemini models through GitHub Copilot, so they share `/c`'s billing
-- `/cg` drops from ~983k (hydrogen) to 200k (neon, carbon) when escalating — `/compact` a long session before `Ctrl+P`; neon also costs more per token than carbon
+- `/cg` drops from ~983k (helium) to 200k (neon, carbon) Copilot prompt limit when escalating — `/compact` a long session before `Ctrl+P`
 - `/model` (Ctrl+L) escapes the tier system: picking a non-tier model clears family tracking; picking a tier model joins that tier
 - **GFE profiles** are maintained separately in the Helix dotfiles collection. This repository retains personal and contractor configuration; do not deploy those profiles on a GFE.
 
@@ -178,7 +178,7 @@ The `model-tiers` extension registers seven provider families. Each family scope
 
 **Quick picks (pi — use tier commands):**
 - Start any session → `/c` (Copilot instant), then `Ctrl+P` to escalate
-- Large context → `/n` (NIM Nemotron: ~1M ctx across all tiers) or `/cg instant` (hydrogen: ~983k)
+- Large context → `/n` (NIM Nemotron: ~1M ctx across all tiers) or `/cg instant` (helium: ~983k Copilot prompt limit)
 - OpenAI reasoning → `/o` (Codex: gpt-6-luna → 6.1-terra → 6.2-sol) or `/co` (Copilot: gpt-6-luna → 6.1-terra → 6.2-sol)
 - Gemini pro tier → `/cg pro` (gemini-4-carbon via Copilot)
 - Hard problem / big codebase → `/c pro`, `/co pro`, or `/o pro`

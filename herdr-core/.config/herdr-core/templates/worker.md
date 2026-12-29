@@ -1,7 +1,7 @@
 ---
 name: worker
 description: Implements a complete task or plan section - writes code, runs tests, commits only when asked
-command: zsh -ic 'exec pi --model github-copilot/claude-sonnet-5.5 --thinking medium --tools read,bash,write,edit,grep,find,ls'
+command: zsh -ic 'exec pi --model github-copilot/claude-sonnet-5.6 --thinking medium --tools read,bash,write,edit,grep,find,ls'
 ---
 
 # Worker Agent

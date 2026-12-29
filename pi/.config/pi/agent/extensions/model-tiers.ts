@@ -5,9 +5,9 @@
  * instant → thinking → pro ladder (a family may stop before pro).
  *
  *   /a   Anthropic via Bedrock   haiku-4-5 → sonnet-5 → opus-5   (disabled)
- *   /c   GitHub Copilot          haiku-5.5 → sonnet-5.5 → opus-5.5
+ *   /c   GitHub Copilot          haiku-5.5 → sonnet-5.6 → opus-5.5
  *   /co  Copilot · OpenAI        gpt-6-luna → gpt-6.1-terra → gpt-6.2-sol
- *   /cg  Copilot · Gemini        4-hydrogen/low → 4-neon/medium → 4-carbon/high
+ *   /cg  Copilot · Gemini        helium/minimal → 4-neon/medium → 4-carbon/high
  *   /g   Google Gemini           3.8-flash/low → 3.8-flash/medium → 3.8-flash/high   (disabled)
  *   /n   NVIDIA NIM              nemotron-3.5-lightning → nemotron-3.5-super-vl → nemotron-3-ultra
  *   /o   OpenAI via Codex        gpt-6-luna → gpt-6.1-terra → gpt-6.2-sol
@@ -140,9 +140,9 @@ const ALL_FAMILIES: Record<string, Family> = {
       },
       {
         name: "thinking",
-        model: "claude-sonnet-5.5",
+        model: "claude-sonnet-5.6",
         thinking: "medium",
-        short: "sonnet-5.5",
+        short: "sonnet-5.6",
       },
       {
         name: "pro",
@@ -182,9 +182,9 @@ const ALL_FAMILIES: Record<string, Family> = {
     tiers: [
       {
         name: "instant",
-        model: "gemini-4-hydrogen",
-        thinking: "low",
-        short: "hydrogen·low",
+        model: "gemini-helium",
+        thinking: "minimal",
+        short: "helium·min",
       },
       {
         name: "thinking",
