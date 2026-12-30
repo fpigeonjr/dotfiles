@@ -23,7 +23,7 @@
   "edit_predictions": {
     "provider": "copilot",
   },
-  "vim_mode": true,
+  "vim_mode": false,
   "agent": {
     "tool_permissions": {
       "default": "allow",
